@@ -1,3 +1,74 @@
+package com.metasks;
+
+import java.text.NumberFormat;
+import java.util.Locale;
+
+public class NumberReadable {
+public static void main(String[] args) {
+	String myString = NumberFormat.getInstance().format(12345698789L);
+	System.out.println(myString);
+	
+	NumberFormat format=NumberFormat.getInstance(Locale.FRENCH);
+	String frenchNumber=format.format(12345698789L);
+	System.out.println(frenchNumber);
+	
+	String redableString=customFunction("12");
+	System.out.println(redableString);
+	String redableString2=customFunction("125");
+	System.out.println(redableString2);
+	String redableString3=customFunction("1269");
+	System.out.println(redableString3);
+	String redableString4=customFunction("12456");
+	System.out.println(redableString4);
+	String redableString5=customFunction("1289569");
+	System.out.println(redableString5);
+	String redableString6=customFunction("124568972");
+	System.out.println(redableString6);
+}
+
+private static String customFunction(String string) {
+	String formatted="";
+	if(string.length()>1){
+		formatted=string.substring(0, 1);
+		string=string.substring(1);
+	}
+	while(string.length()>3){
+		formatted+=","+string.substring(0, 2);
+		string=string.substring(2);
+	}
+	return formatted+","+string+".00";
+}
+}
+
+
+
+12,345,698,789
+12 345 698 789
+1,2.00
+1,25.00
+1,269.00
+1,24,56.00
+1,28,95,69.00
+
+------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 package com.me.pack;
 
 import java.time.Instant;
